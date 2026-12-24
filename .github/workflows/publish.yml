@@ -95,6 +95,9 @@ jobs:
         run: |
           if [ -n "${FORCE}" ]; then python scripts/publish.py synth --force "${FORCE}"; else python scripts/publish.py synth; fi
           if [ "${VOICES}" = "true" ]; then python scripts/publish.py voices; fi
+          echo "::group::読みの記録（読み間違いがあれば yomi.yml に足す）"
+          cat out/audio/*.yomi.txt 2>/dev/null || true
+          echo "::endgroup::"
         env:
           FORCE: ${{ inputs.force }}
           VOICES: ${{ inputs.voices }}

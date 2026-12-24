@@ -286,8 +286,9 @@ def speaker_id(name: str, style: str) -> int:
     raise SystemExit(f"VOICEVOX に「{name}」という声がありません")
 
 
-def synth_wav(segs: list[tuple[float, str]], sid: int, speed: float, dest: Path) -> float:
-    """文の並びを1つの WAV にして、長さ（秒）を返す。"""
+def synth_wav(segs: list[tuple[float, str]], sid: int, speed: float, dest: Path,
+              kana_log: list[str] | None = None) -> float:
+    """文の並びを1つの WAV にして、長さ（秒）を返す。kana_log には、VOICEVOX の読み（かな）を足す。"""
     rate = 24000
     with wave.open(str(dest), "wb") as out:
         out.setnchannels(1); out.setsampwidth(2); out.setframerate(rate)
@@ -295,6 +296,8 @@ def synth_wav(segs: list[tuple[float, str]], sid: int, speed: float, dest: Path)
             out.writeframes(b"\x00\x00" * int(rate * pause))
             for sent in sentences(text):
                 query = json.loads(engine("POST", "/audio_query", {"text": sent, "speaker": sid}))
+                if kana_log is not None:
+                    kana_log.append(f"{sent}\n  → {query.get('kana', '')}")
                 query.update(speedScale=speed, prePhonemeLength=0.05, postPhonemeLength=0.25,
                              outputSamplingRate=rate, outputStereo=False)
                 wav = engine("POST", "/synthesis", {"speaker": sid}, query)
@@ -336,7 +339,9 @@ def synth(force: str | None) -> int:
         yomi = {**yomi_all, **ed.yomi}
         segs = [(p, apply_yomi(t, yomi)) for p, t in speech_segments(ed)]
         wav, mp3 = OUT_AUDIO / f"{ed.slug}.wav", OUT_AUDIO / f"{ed.slug}.mp3"
-        seconds = synth_wav(segs, sid, float(voice.get("speed", 1.0)), wav)
+        kana: list[str] = []
+        seconds = synth_wav(segs, sid, float(voice.get("speed", 1.0)), wav, kana)
+        (OUT_AUDIO / f"{ed.slug}.yomi.txt").write_text("\n".join(kana) + "\n", encoding="utf-8")
         to_mp3(wav, mp3)
         wav.unlink()
         chars = spoken_chars(ed)

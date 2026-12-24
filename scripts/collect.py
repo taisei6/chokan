@@ -82,7 +82,8 @@ def collect() -> dict:
             title = clean(entry.get("title"))
             if not title:
                 continue
-            item = {"source": name, "title": title, "link": entry.get("link", "")}
+            link = re.sub(r"^http://", "https://", entry.get("link", ""))
+            item = {"source": name, "title": title, "link": link}
             if kind == "google":
                 outlet = clean((entry.get("source") or {}).get("title"))
                 if outlet:
