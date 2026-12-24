@@ -64,9 +64,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
-      - run: pip install --quiet pyyaml
-      - name: ffmpeg を用意する
-        run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - run: pip install --quiet pyyaml numpy lameenc
       - name: 音声にする号があるか確かめる
         id: todo
         run: |

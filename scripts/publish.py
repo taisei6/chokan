@@ -14,7 +14,6 @@ import json
 import os
 import re
 import shutil
-import subprocess
 import sys
 import urllib.parse
 import urllib.request
@@ -312,10 +311,26 @@ def synth_wav(segs: list[tuple[float, str]], sid: int, speed: float, dest: Path,
 
 
 def to_mp3(wav: Path, mp3: Path) -> None:
-    subprocess.run(
-        ["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav),
-         "-af", "loudnorm=I=-18:TP=-1.5:LRA=11", "-ar", "44100", "-ac", "1", "-b:a", "64k", str(mp3)],
-        check=True)
+    """WAV を、音量をそろえた MP3（モノラル、64kbps）にする。ffmpeg は使わない。"""
+    import lameenc
+    import numpy as np
+
+    with wave.open(str(wav), "rb") as w:
+        rate = w.getframerate()
+        pcm = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32)
+    # 声のある部分の平均の大きさを -20dBFS にそろえる。最大値は -1.5dBFS を超えさせない
+    voiced = pcm[np.abs(pcm) > 300]
+    if voiced.size:
+        rms = float(np.sqrt(np.mean(voiced ** 2)))
+        gain = (32768 * 10 ** (-20 / 20)) / rms
+        gain = min(gain, (32768 * 10 ** (-1.5 / 20)) / float(np.max(np.abs(pcm))))
+        pcm = pcm * gain
+    enc = lameenc.Encoder()
+    enc.set_bit_rate(64)
+    enc.set_in_sample_rate(rate)
+    enc.set_channels(1)
+    enc.set_quality(2)
+    mp3.write_bytes(bytes(enc.encode(pcm.astype(np.int16).tobytes())) + bytes(enc.flush()))
 
 
 def load_episodes() -> list[dict]:
