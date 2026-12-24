@@ -1,0 +1,26 @@
+# 朝刊の設定。書き換えると、次の号から変わる。
+
+title: 朝刊
+description: 毎朝10分のニュース。背景をゼロから説明する、自分用の朝刊。AI が編集しています。
+
+# 長さ。target_minutes を変えると、原稿の字数の目安も変わる
+target_minutes: 10
+chars_per_min: 340        # 1分あたりに読める字数。実際の音声から測って合わせる
+
+# 読み上げの声（VOICEVOX）。聞き比べは サイトの voices.html
+voice:
+  name: No.7
+  style: アナウンス
+  speed: 1.05
+
+# Podcast アプリに並べる本数（これより古い号は、ページと保管庫に残る）
+feed_episodes: 14
+
+# 聞き比べ用に見本を作る声
+voice_samples:
+  - {name: No.7, style: アナウンス}
+  - {name: 青山龍星, style: ノーマル}
+  - {name: 玄野武宏, style: ノーマル}
+  - {name: 剣崎雌雄, style: ノーマル}
+  - {name: 四国めたん, style: ノーマル}
+  - {name: WhiteCUL, style: ノーマル}

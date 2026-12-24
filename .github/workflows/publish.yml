@@ -1,0 +1,133 @@
+# 原稿（editions/*.md）が届いたら、音声・フィード・ページを作って公開する。
+name: publish
+
+on:
+  push:
+    branches: [main, "claude/**"]
+    paths: ["editions/**"]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "音声を作り直す号の日付（例 2026-12-25）。空なら、まだ音声のない号だけ"
+        required: false
+      voices:
+        description: "声の聞き比べの見本も作る"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  actions: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  # 編集者（AI）が main に直接送れず claude/ のブランチに送ったとき、原稿だけを main に取り込む
+  intake:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: 原稿だけが変わっていることを確かめて、main に取り込む
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin "${GITHUB_REF_NAME}"
+          changed=$(git diff --name-only main...FETCH_HEAD)
+          echo "$changed"
+          if echo "$changed" | grep -v -E '^(editions/[0-9-]+\.md|yomi\.yml)$' | grep -q .; then
+            echo "::error::原稿と読みの辞書のほかに変更があるので、取り込みません"
+            exit 1
+          fi
+          git merge --no-edit FETCH_HEAD
+          git push origin HEAD:main
+      - name: 公開の処理を main で始める
+        run: gh workflow run publish.yml --ref main --repo "${GITHUB_REPOSITORY}"
+
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install --quiet pyyaml
+      - name: ffmpeg を用意する
+        run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: 音声にする号があるか確かめる
+        id: todo
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, pathlib
+          done = {e["date"] for e in json.loads(pathlib.Path("episodes.json").read_text())} if pathlib.Path("episodes.json").exists() else set()
+          todo = [p.stem for p in pathlib.Path("editions").glob("*.md") if p.stem not in done]
+          force = os.environ.get("FORCE", "").strip()
+          print("needed=" + ("yes" if todo or force or os.environ.get("VOICES") == "true" else "no"))
+          PY
+        env:
+          FORCE: ${{ inputs.force }}
+          VOICES: ${{ inputs.voices }}
+      - name: VOICEVOX を起動する
+        if: steps.todo.outputs.needed == 'yes'
+        run: |
+          docker run -d --name voicevox -p 50021:50021 voicevox/voicevox_engine:cpu-latest
+          for i in $(seq 1 90); do
+            curl -sf http://127.0.0.1:50021/version && echo && exit 0
+            sleep 2
+          done
+          docker logs voicevox | tail -30
+          exit 1
+      - name: 音声を作る
+        if: steps.todo.outputs.needed == 'yes'
+        run: |
+          if [ -n "${FORCE}" ]; then python scripts/publish.py synth --force "${FORCE}"; else python scripts/publish.py synth; fi
+          if [ "${VOICES}" = "true" ]; then python scripts/publish.py voices; fi
+        env:
+          FORCE: ${{ inputs.force }}
+          VOICES: ${{ inputs.voices }}
+      - name: 音声を保管庫（Releases）に置く
+        if: steps.todo.outputs.needed == 'yes'
+        run: |
+          ls out/audio/*.mp3 >/dev/null 2>&1 || exit 0
+          gh release view audio >/dev/null 2>&1 || gh release create audio --title "音声の保管庫" --notes "朝刊の音声をすべてここに保管する。Podcast に並ぶのは新しい号だけ。"
+          gh release upload audio out/audio/*.mp3 --clobber
+      - name: 配信の記録を保存する
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add episodes.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "episodes: $(TZ=Asia/Tokyo date +%F)"
+            git pull --rebase --quiet
+            git push
+          fi
+      - name: ページとフィードを作る
+        run: python scripts/publish.py site
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

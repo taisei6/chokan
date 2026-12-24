@@ -1,0 +1,133 @@
+/*
+  朝刊のページ。値は TK Design Book の tokens.css（役割の段）だけを使う。
+  https://taisei6.github.io/design/
+  読み物なので、本文の列を 640px（約40字）に固定して中央に置く。
+*/
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; color-scheme: light; }
+body { background: var(--elevation-surface); color: var(--color-text); font: var(--font-body); }
+a { color: inherit; }
+:focus-visible { outline: var(--border-width-focused) solid var(--color-border-focused); outline-offset: 2px; }
+
+.masthead, main, .colophon {
+  max-width: calc(var(--layout-measure) + var(--layout-gutter-mobile) * 2);
+  margin: 0 auto;
+  padding-left: var(--layout-gutter-mobile);
+  padding-right: var(--layout-gutter-mobile);
+}
+
+/* 題字 */
+.masthead { padding-top: var(--space-8); }
+.masthead a {
+  font: var(--font-h3);
+  text-decoration: none;
+  display: inline-block;
+  padding-bottom: var(--space-2);
+  border-bottom: 2px solid var(--color-border-selected);
+}
+
+main { padding-top: var(--space-10); padding-bottom: var(--space-16); }
+
+/* 号の頭：日付 → 題名 → 冒頭の一言 → 再生 */
+.dateline { font: var(--font-ui); color: var(--color-text-subtlest); }
+h1 { font: var(--font-h1); margin-top: var(--gap-heading-to-text); }
+.lead { font: var(--font-lead); color: var(--color-text-subtle); margin-top: var(--gap-paragraph); }
+.player { margin-top: var(--gap-text-to-figure); }
+.player audio { display: block; width: 100%; }
+.player figcaption, .pending { font: var(--font-caption); color: var(--color-text-subtlest); margin-top: var(--space-1); }
+.pending { margin-top: var(--gap-text-to-figure); }
+
+/* 本文 */
+.prose { margin-top: var(--gap-section); }
+.prose > * + * { margin-top: var(--gap-paragraph); }
+.prose h2, .subscribe h2, .archive h2 {
+  font: var(--font-h2);
+  margin-top: var(--gap-section);
+  padding-top: var(--gap-section);
+  border-top: 1px solid var(--color-border);
+}
+.prose > h2:first-child { margin-top: 0; }
+.prose h3 { font: var(--font-h3); margin-top: var(--gap-block); }
+.prose h2 + *, .prose h3 + * { margin-top: var(--gap-heading-to-text); }
+.prose h2 + h3 { margin-top: var(--gap-paragraph); }
+.prose a, .subscribe .note a {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.prose a:active { color: var(--color-link-pressed); }
+
+/* 出典は補足の大きさと色にして、本文と区別する */
+.sources { font: var(--font-caption); color: var(--color-text-subtlest); }
+.prose p + .sources { margin-top: var(--space-2); }
+
+/* 短信：分野のラベルを左に、本文を右に置く */
+.briefs { list-style: none; }
+.briefs li {
+  display: grid;
+  grid-template-columns: 5.5em 1fr;
+  column-gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--color-border);
+}
+.briefs li:first-child { border-top: 0; padding-top: 0; }
+.briefs strong { font: var(--font-ui); font-weight: 700; color: var(--color-text-subtle); padding-top: var(--space-1); }
+.briefs .sources { grid-column: 2; margin-top: var(--space-1); }
+
+/* 購読の案内 */
+.subscribe > * + *, .archive > * + * { margin-top: var(--gap-paragraph); }
+.subscribe h2 + *, .archive h2 + * { margin-top: var(--gap-heading-to-text); }
+.button {
+  display: inline-block;
+  font: var(--font-ui);
+  font-weight: 600;
+  color: var(--color-text-inverse);
+  background: var(--color-background-brand-bold);
+  border-radius: var(--radius-4);
+  padding: var(--space-3) var(--space-5);
+  text-decoration: none;
+}
+.button:hover { background: var(--color-background-brand-bold-hovered); }
+.button:active { background: var(--color-background-brand-bold-pressed); }
+.note { font: var(--font-caption); color: var(--color-text-subtlest); }
+code { font: 0.9em var(--family-mono); background: var(--color-background-neutral); border-radius: var(--radius-4); padding: 2px 5px; overflow-wrap: anywhere; }
+
+/* これまでの朝刊 */
+.archive ul { list-style: none; }
+.archive li { display: flex; align-items: baseline; gap: var(--space-4); padding: var(--space-3) 0; border-top: 1px solid var(--color-border); }
+.archive li:first-child { border-top: 0; }
+.archive a { display: flex; align-items: baseline; gap: var(--space-4); flex: 1; text-decoration: none; }
+.archive time { font: var(--font-ui); color: var(--color-text-subtlest); flex: none; width: 6.5em; }
+.archive .t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; color: var(--color-link); }
+.archive .meta { font: var(--font-caption); color: var(--color-text-subtlest); flex: none; }
+
+/* 声の聞き比べ */
+.voices { list-style: none; margin-top: var(--gap-section); }
+.voices li { padding: var(--space-4) 0; border-top: 1px solid var(--color-border); }
+.voices audio { display: block; width: 100%; margin-top: var(--space-2); }
+
+/* 奥付 */
+.colophon {
+  width: calc(100% - var(--layout-gutter-mobile) * 2);
+  max-width: var(--layout-measure);
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-12);
+  border-top: 1px solid var(--color-border);
+  font: var(--font-caption);
+  color: var(--color-text-subtlest);
+}
+.colophon p + p { margin-top: var(--space-1); }
+
+/* スマホ：題名を1段小さくして、3行以内に収める */
+@media (max-width: 600px) {
+  h1 { font: var(--font-h2); }
+  .masthead { padding-top: var(--space-6); }
+  main { padding-top: var(--space-8); }
+  .briefs li { grid-template-columns: 1fr; row-gap: var(--space-1); }
+  .briefs .sources { grid-column: 1; }
+  .archive .meta { display: none; }
+}

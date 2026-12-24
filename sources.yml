@@ -1,0 +1,43 @@
+# 朝刊の材料にするRSSの一覧。
+# 足すとき・外すときは、この一覧を書き換えるだけでよい（scripts/collect.py が毎朝読む）。
+#   name : 原稿の出典に使う媒体名
+#   url  : RSSのURL
+#   kind : google にすると、同じ話題を報じている他の媒体名も拾う（重要度の手がかり）
+
+- name: NHK（主要）
+  url: https://www.nhk.or.jp/rss/news/cat0.xml
+- name: NHK（政治）
+  url: https://www.nhk.or.jp/rss/news/cat4.xml
+- name: NHK（経済）
+  url: https://www.nhk.or.jp/rss/news/cat5.xml
+- name: NHK（国際）
+  url: https://www.nhk.or.jp/rss/news/cat6.xml
+- name: NHK（社会）
+  url: https://www.nhk.or.jp/rss/news/cat1.xml
+- name: NHK（科学・医療）
+  url: https://www.nhk.or.jp/rss/news/cat3.xml
+- name: NHK（文化）
+  url: https://www.nhk.or.jp/rss/news/cat2.xml
+- name: 朝日新聞
+  url: https://www.asahi.com/rss/asahi/newsheadlines.rdf
+- name: 毎日新聞
+  url: https://mainichi.jp/rss/etc/mainichi-flash.rss
+- name: 時事通信（よく読まれた記事）
+  url: https://www.jiji.com/rss/ranking.rdf
+- name: BBC（日本語）
+  url: https://feeds.bbci.co.uk/japanese/rss.xml
+- name: Yahoo!ニュース（主要）
+  url: https://news.yahoo.co.jp/rss/topics/top-picks.xml
+- name: Yahoo!ニュース（国内）
+  url: https://news.yahoo.co.jp/rss/topics/domestic.xml
+- name: Yahoo!ニュース（国際）
+  url: https://news.yahoo.co.jp/rss/topics/world.xml
+- name: Yahoo!ニュース（経済）
+  url: https://news.yahoo.co.jp/rss/topics/business.xml
+- name: Yahoo!ニュース（科学）
+  url: https://news.yahoo.co.jp/rss/topics/science.xml
+- name: Yahoo!ニュース（IT）
+  url: https://news.yahoo.co.jp/rss/topics/it.xml
+- name: Googleニュース（主要）
+  url: https://news.google.com/rss?hl=ja&gl=JP&ceid=JP:ja
+  kind: google

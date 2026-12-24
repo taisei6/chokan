@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1400" viewBox="0 0 1400 1400">
+  <!-- 朝刊のカバー。色は TK Design Book の neutral-1100 / neutral-0 / brand-500。小さく表示されても読めるよう、字を大きく、要素を3つに絞る -->
+  <rect width="1400" height="1400" fill="#1E1F21"/>
+  <rect x="140" y="140" width="160" height="12" fill="#59B1C7"/>
+  <text x="140" y="250" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" font-size="56" letter-spacing="6.7" fill="#B7B9BE">MORNING EDITION</text>
+  <text x="114" y="1180" font-family="'YuGothic', 'Yu Gothic', 'Hiragino Sans', sans-serif" font-weight="700" font-size="560" fill="#FFFFFF">朝刊</text>
+</svg>

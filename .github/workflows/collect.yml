@@ -1,0 +1,35 @@
+# 毎朝、RSS から見出しを集めて inbox/ に保存する。
+name: collect
+
+on:
+  schedule:
+    - cron: "10 19 * * *"   # 日本時間 4:10（GitHub の都合で数分〜数十分遅れることがある）
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install --quiet feedparser pyyaml
+      - run: python scripts/collect.py
+      - name: inbox を保存する
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add inbox
+          if ! git diff --cached --quiet; then
+            git commit -m "inbox: $(TZ=Asia/Tokyo date +%F)"
+            git pull --rebase --quiet
+            git push
+          fi
