@@ -5,13 +5,13 @@ description: 毎朝10分のニュース。背景をゼロから説明する、�
 
 # 長さ。target_minutes を変えると、原稿の字数の目安も変わる
 target_minutes: 10
-chars_per_min: 340        # 1分あたりに読める字数。実際の音声から測って合わせる
+chars_per_min: 345        # 1分あたりに読める字数。2026-12-25 の号で測った（speed 1.05 で 362 字）
 
 # 読み上げの声（VOICEVOX）。聞き比べは サイトの voices.html
 voice:
   name: No.7
   style: アナウンス
-  speed: 1.05
+  speed: 1.0              # 背景の説明を聞き取りやすい速さ。速くしたいときは Podcast アプリの再生速度で
 
 # Podcast アプリに並べる本数（これより古い号は、ページと保管庫に残る）
 feed_episodes: 14
