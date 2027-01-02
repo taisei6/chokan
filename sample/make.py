@@ -14,7 +14,7 @@ import numpy as np
 ENGINE = sys.argv[1]
 BASE = {"voicevox": "http://127.0.0.1:50021", "aivis": "http://127.0.0.1:10101"}[ENGINE]
 PAIRS = json.loads(Path("sample/pairs.json").read_text())[ENGINE]
-YOMI = {"1通": "いっつう", "BBC": "ビービーシー", "日本郵便": "にっぽんゆうびん",
+YOMI = {"減った分": "減ったぶん", "1通": "いっつう", "BBC": "ビービーシー", "日本郵便": "にっぽんゆうびん",
         "北日本": "きたにほん", "東日本": "ひがしにほん", "据え置く": "すえおく"}
 RATE = 44100 if ENGINE == "aivis" else 24000
 

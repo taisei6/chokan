@@ -1,9 +1,56 @@
-{"voicevox": [
-  {"file": "1_no7_ryusei",
-   "進行": {"name": "No.7", "style": "ノーマル", "intonation": 1.15},
-   "解説": {"name": "青山龍星", "style": "ノーマル", "intonation": 1.1}},
-  {"file": "2_tsumugi_takehiro",
-   "進行": {"name": "春日部つむぎ", "style": "ノーマル"},
-   "解説": {"name": "玄野武宏", "style": "ノーマル"}}
+{
+ "voicevox": [
+  {
+   "file": "1_no7_ryusei",
+   "進行": {
+    "name": "No.7",
+    "style": "ノーマル",
+    "intonation": 1.15
+   },
+   "解説": {
+    "name": "青山龍星",
+    "style": "ノーマル",
+    "intonation": 1.1
+   }
+  },
+  {
+   "file": "2_tsumugi_takehiro",
+   "進行": {
+    "name": "春日部つむぎ",
+    "style": "ノーマル"
+   },
+   "解説": {
+    "name": "玄野武宏",
+    "style": "ノーマル"
+   }
+  }
  ],
- "aivis": []}
+ "aivis": [
+  {
+   "file": "3_mao_aida",
+   "進行": {
+    "name": "まお",
+    "style": "おちつき",
+    "speed": 1.0
+   },
+   "解説": {
+    "name": "阿井田 茂",
+    "style": "ノーマル",
+    "speed": 1.0
+   }
+  },
+  {
+   "file": "4_morioki_fumifumi",
+   "進行": {
+    "name": "morioki",
+    "style": "ノーマル",
+    "speed": 1.0
+   },
+   "解説": {
+    "name": "fumifumi",
+    "style": "ノーマル",
+    "speed": 1.0
+   }
+  }
+ ]
+}
