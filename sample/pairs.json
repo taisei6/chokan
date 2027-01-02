@@ -1,102 +1,10 @@
 {
  "voicevox": [
   {
-   "file": "A_mochiko",
+   "file": "I_zundamon",
    "進行": {
-    "name": "もち子さん",
-    "style": "ノーマル",
-    "intonation": 1.1
-   },
-   "解説": {
-    "name": "青山龍星",
-    "style": "ノーマル",
-    "intonation": 1.1
-   }
-  },
-  {
-   "file": "B_sora",
-   "進行": {
-    "name": "九州そら",
-    "style": "ノーマル",
-    "intonation": 1.1
-   },
-   "解説": {
-    "name": "青山龍星",
-    "style": "ノーマル",
-    "intonation": 1.1
-   }
-  },
-  {
-   "file": "C_himari",
-   "進行": {
-    "name": "冥鳴ひまり",
-    "style": "ノーマル",
-    "intonation": 1.1
-   },
-   "解説": {
-    "name": "青山龍星",
-    "style": "ノーマル",
-    "intonation": 1.1
-   }
-  },
-  {
-   "file": "D_metan",
-   "進行": {
-    "name": "四国めたん",
-    "style": "ノーマル",
-    "intonation": 1.1
-   },
-   "解説": {
-    "name": "青山龍星",
-    "style": "ノーマル",
-    "intonation": 1.1
-   }
-  },
-  {
-   "file": "E_no7_announce",
-   "進行": {
-    "name": "No.7",
-    "style": "アナウンス",
-    "intonation": 1.1
-   },
-   "解説": {
-    "name": "青山龍星",
-    "style": "ノーマル",
-    "intonation": 1.1
-   }
-  },
-  {
-   "file": "F_wakamatsu",
-   "進行": {
-    "name": "雀松朱司",
-    "style": "ノーマル",
-    "intonation": 1.1
-   },
-   "解説": {
-    "name": "青山龍星",
-    "style": "ノーマル",
-    "intonation": 1.1
-   }
-  },
-  {
-   "file": "G_kenzaki",
-   "進行": {
-    "name": "剣崎雌雄",
-    "style": "ノーマル",
-    "intonation": 1.1
-   },
-   "解説": {
-    "name": "青山龍星",
-    "style": "ノーマル",
-    "intonation": 1.1
-   }
-  },
-  {
-   "file": "H_kurosawa",
-   "進行": {
-    "name": "黒沢冴白",
-    "style": "ノーマル",
-    "intonation": 1.1
+    "name": "ずんだもん",
+    "style": "ノーマル"
    },
    "解説": {
     "name": "青山龍星",
