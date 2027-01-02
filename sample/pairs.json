@@ -1,0 +1,9 @@
+{"voicevox": [
+  {"file": "1_no7_ryusei",
+   "進行": {"name": "No.7", "style": "ノーマル", "intonation": 1.15},
+   "解説": {"name": "青山龍星", "style": "ノーマル", "intonation": 1.1}},
+  {"file": "2_tsumugi_takehiro",
+   "進行": {"name": "春日部つむぎ", "style": "ノーマル"},
+   "解説": {"name": "玄野武宏", "style": "ノーマル"}}
+ ],
+ "aivis": []}
