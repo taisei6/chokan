@@ -14,7 +14,6 @@ jobs:
       matrix:
         include:
           - {engine: voicevox, image: "voicevox/voicevox_engine:cpu-latest", port: 50021}
-          - {engine: aivis, image: "ghcr.io/aivis-project/aivisspeech-engine:cpu-latest", port: 10101}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

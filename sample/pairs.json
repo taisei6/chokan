@@ -1,11 +1,11 @@
 {
  "voicevox": [
   {
-   "file": "1_no7_ryusei",
+   "file": "A_mochiko",
    "進行": {
-    "name": "No.7",
+    "name": "もち子さん",
     "style": "ノーマル",
-    "intonation": 1.15
+    "intonation": 1.1
    },
    "解説": {
     "name": "青山龍星",
@@ -14,43 +14,96 @@
    }
   },
   {
-   "file": "2_tsumugi_takehiro",
+   "file": "B_sora",
    "進行": {
-    "name": "春日部つむぎ",
-    "style": "ノーマル"
-   },
-   "解説": {
-    "name": "玄野武宏",
-    "style": "ノーマル"
-   }
-  }
- ],
- "aivis": [
-  {
-   "file": "3_mao_aida",
-   "進行": {
-    "name": "まお",
-    "style": "おちつき",
-    "speed": 1.0
-   },
-   "解説": {
-    "name": "阿井田 茂",
+    "name": "九州そら",
     "style": "ノーマル",
-    "speed": 1.0
+    "intonation": 1.1
+   },
+   "解説": {
+    "name": "青山龍星",
+    "style": "ノーマル",
+    "intonation": 1.1
    }
   },
   {
-   "file": "4_morioki_fumifumi",
+   "file": "C_himari",
    "進行": {
-    "name": "morioki",
+    "name": "冥鳴ひまり",
     "style": "ノーマル",
-    "speed": 1.0
+    "intonation": 1.1
    },
    "解説": {
-    "name": "fumifumi",
+    "name": "青山龍星",
     "style": "ノーマル",
-    "speed": 1.0
+    "intonation": 1.1
+   }
+  },
+  {
+   "file": "D_metan",
+   "進行": {
+    "name": "四国めたん",
+    "style": "ノーマル",
+    "intonation": 1.1
+   },
+   "解説": {
+    "name": "青山龍星",
+    "style": "ノーマル",
+    "intonation": 1.1
+   }
+  },
+  {
+   "file": "E_no7_announce",
+   "進行": {
+    "name": "No.7",
+    "style": "アナウンス",
+    "intonation": 1.1
+   },
+   "解説": {
+    "name": "青山龍星",
+    "style": "ノーマル",
+    "intonation": 1.1
+   }
+  },
+  {
+   "file": "F_wakamatsu",
+   "進行": {
+    "name": "雀松朱司",
+    "style": "ノーマル",
+    "intonation": 1.1
+   },
+   "解説": {
+    "name": "青山龍星",
+    "style": "ノーマル",
+    "intonation": 1.1
+   }
+  },
+  {
+   "file": "G_kenzaki",
+   "進行": {
+    "name": "剣崎雌雄",
+    "style": "ノーマル",
+    "intonation": 1.1
+   },
+   "解説": {
+    "name": "青山龍星",
+    "style": "ノーマル",
+    "intonation": 1.1
+   }
+  },
+  {
+   "file": "H_kurosawa",
+   "進行": {
+    "name": "黒沢冴白",
+    "style": "ノーマル",
+    "intonation": 1.1
+   },
+   "解説": {
+    "name": "青山龍星",
+    "style": "ノーマル",
+    "intonation": 1.1
    }
   }
- ]
+ ],
+ "aivis": []
 }
