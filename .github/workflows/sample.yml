@@ -6,34 +6,17 @@ on:
 permissions:
   contents: read
 jobs:
-  make:
+  gemini:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {engine: voicevox, image: "voicevox/voicevox_engine:cpu-latest", port: 50021}
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with: {python-version: "3.13"}
-      - run: pip install --quiet numpy lameenc
-      - name: 音声エンジンを起動する
-        run: |
-          docker run -d --name tts -p ${{ matrix.port }}:${{ matrix.port }} ${{ matrix.image }}
-          for i in $(seq 1 150); do
-            curl -sf http://127.0.0.1:${{ matrix.port }}/speakers >/dev/null && exit 0
-            sleep 2
-          done
-          docker logs tts | tail -40
-          exit 1
-      - name: 追加の声を入れる（AivisHub、ACML 1.0）
-        if: matrix.engine == 'aivis'
-        run: |
-          for id in 47e53151-a378-46f3-abee-ce13aa07feb1 baaae3c0-7b22-4605-8ba5-80c959b41a48 71e72188-2726-4739-9aa9-39567396fb2a; do
-            curl -sS -w "install %{http_code}\n" -X POST http://127.0.0.1:10101/aivm_models/install -F "url=https://api.aivis-project.com/v1/aivm-models/$id/download?model_type=AIVMX"
-          done
-      - run: python sample/make.py ${{ matrix.engine }}
+      - run: pip install --quiet lameenc
+      - run: python sample/gemini.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - uses: actions/upload-artifact@v4
-        with: {name: "${{ matrix.engine }}", path: out, if-no-files-found: ignore}
+        if: always()
+        with: {name: gemini, path: out, if-no-files-found: ignore}
